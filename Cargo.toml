@@ -1,0 +1,3 @@
+[workspace]
+members = ["aoc-harness", "aoc-2026"]
+resolver = "3"

@@ -1,0 +1,3 @@
+[alias]
+aoc = "run --quiet --package aoc-2026 --"
+perf = "run --quiet --release --package aoc-2026 -- perf"
