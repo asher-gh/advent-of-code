@@ -32,11 +32,19 @@ pub fn part2(input: &str) -> u64 {
 pub fn get_counts(input: &str) -> [u32; 1000] {
     let mut counts: [u32; 1000] = [0; 1000];
 
-    for s in String::from(input).lines() {
-        let n = s.parse::<usize>().unwrap();
+    let mut n = 0usize;
+
+    for &b in input.as_bytes() {
+        if b == b'\n' {
+            counts[n] += 1;
+            n = 0;
+        } else {
+            n = n * 10 + (b - b'0') as usize;
+        }
+    }
+    if !input.ends_with('\n') {
         counts[n] += 1;
     }
-
     counts
 }
 
