@@ -1,9 +1,43 @@
 pub fn part1(input: &str) -> u64 {
-    todo!()
+    // max 3 digits
+    let counts = get_counts(input);
+
+    let mut top = [(0u32, 0usize); 3]; // (count, id)
+
+    for (i, &count) in counts.iter().enumerate() {
+        if count > top[2].0 {
+            top[2] = (count, i);
+            top.sort_unstable_by(|a, b| b.cmp(a));
+        }
+    }
+
+    (top[0].1 * top[1].1 * top[2].1) as u64
 }
 
 pub fn part2(input: &str) -> u64 {
-    todo!()
+    let counts = get_counts(input);
+
+    let mut least = [(u32::MAX, 0usize); 3]; // (count, id)
+
+    for (i, &count) in counts.iter().enumerate() {
+        if count > 0 && count < least[2].0 {
+            least[2] = (count, i);
+            least.sort_unstable();
+        }
+    }
+
+    (least[0].1 * least[1].1 * least[2].1) as u64
+}
+
+pub fn get_counts(input: &str) -> [u32; 1000] {
+    let mut counts: [u32; 1000] = [0; 1000];
+
+    for s in String::from(input).lines() {
+        let n = s.parse::<usize>().unwrap();
+        counts[n] += 1;
+    }
+
+    counts
 }
 
 #[cfg(test)]
@@ -12,11 +46,11 @@ mod tests {
 
     #[test]
     fn part1() {
-        assert_eq!(super::part1(EXAMPLE), 0);
+        assert_eq!(super::part1(EXAMPLE), 186276);
     }
 
     #[test]
     fn part2() {
-        assert_eq!(super::part2(EXAMPLE), 0);
+        assert_eq!(super::part2(EXAMPLE), 193050);
     }
 }
