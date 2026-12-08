@@ -1,3 +1,5 @@
 day	part	commit	committed_utc	machine	instructions	time_ns	peak_heap_bytes	verified
 1	1	fc0a9df	2026-12-08 16:53:54	Apple M4 Max	248302	8000	7948	yes
 1	2	fc0a9df	2026-12-08 16:53:54	Apple M4 Max	247758	7917	7948	yes
+1	1	435a523	2026-12-08 16:59:54	Apple M4 Max	77988	3750	0	yes
+1	2	435a523	2026-12-08 16:59:54	Apple M4 Max	77444	2584	0	yes
